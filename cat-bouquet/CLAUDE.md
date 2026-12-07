@@ -1,0 +1,5 @@
+- `cat-bouquet/` is a copy of the root bouquet page (`index.html` + `music/`); never edit files outside this folder, and the root page stays the original.
+- Only two edits in the copied `index.html`: a `<script type="module" src="intro/cat-intro.js">` tag before the main module, and in `openBouquet()` the bloom `tl.play(0)` now runs after `window.catIntro()` resolves (`?still`/`?solo` skip the intro).
+- `intro/sprites.js`: 11-color `PALETTE`, part grids (one char = one pixel, `.` = clear, 16-wide halves mirrored), composed by `pose()` into 32x32 `FRAMES`; edit parts there, not the frames.
+- `intro/cat-intro.js`: `TIMELINE` array of `{ frame, scale, x, y, ms }` at 12 fps, frames pre-rendered once, drawn at integer device-pixel scale; tap/click/Space/Enter/Esc skips, reduced motion shows `hold0` for 1 s.
+- `node cat-bouquet/tools/export-sprites.js [--scale=N] [--out=path]` writes `intro/cat-sheet.png` (8 frames per row) for Pixelorama; `package.json` here only sets `"type": "module"`; format with `npx prettier --write cat-bouquet`.
